@@ -20,15 +20,14 @@ const StatCounter = ({ value, suffix = "", label }: { value: number, suffix: str
     }, [isInView, value, springValue]);
 
     return (
-        <div ref={ref} className="flex flex-col items-center gap-2 p-10 glass-morphism rounded-[2.5rem] relative group border border-white/5 hover:border-accent-purple/30 transition-all duration-300">
-            <div className="absolute top-0 left-0 w-24 h-24 bg-accent-purple/10 blur-3xl opacity-0 group-hover:opacity-100 transition-opacity" />
+        <div ref={ref} className="flex flex-col items-center gap-2 p-8 md:p-10 glass-morphism rounded-3xl relative group border border-[#767F9E]/20 hover:border-[#DAA464]/40 transition-all duration-300 shadow-xl">
             <div className="flex items-end gap-1">
-                <motion.span className="text-5xl md:text-7xl font-bold text-white tracking-tight font-mono">
+                <motion.span className="text-5xl md:text-6xl font-extrabold text-[#F7F6F2] tracking-tight font-mono">
                     {display}
                 </motion.span>
-                <span className="text-3xl md:text-4xl font-bold text-accent-purple pb-1 md:pb-3">{suffix}</span>
+                <span className="text-3xl md:text-4xl font-bold text-[#DAA464] pb-1 md:pb-2">{suffix}</span>
             </div>
-            <span className="text-sm md:text-base font-bold tracking-[0.3em] text-white/40 uppercase group-hover:text-white/70 transition-colors font-mono">
+            <span className="text-xs md:text-sm font-bold tracking-[0.25em] text-[#767F9E] uppercase group-hover:text-[#DEC384] transition-colors font-mono">
                 {label}
             </span>
         </div>

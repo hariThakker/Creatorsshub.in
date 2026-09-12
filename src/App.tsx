@@ -15,8 +15,11 @@ import LoadingScreen from './components/ui/LoadingScreen';
 import BackToTop from './components/ui/BackToTop';
 import CursorGlow from './components/ui/CursorGlow';
 
+import ResumeModal from './components/ui/ResumeModal';
+
 function App() {
   const [loading, setLoading] = useState(true);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
     stiffness: 100,
@@ -32,43 +35,68 @@ function App() {
     return () => clearTimeout(timer);
   }, []);
 
+  useEffect(() => {
+    const handleHashChange = () => {
+      if (window.location.hash === '#resume') {
+        setIsResumeOpen(true);
+      }
+    };
+    handleHashChange();
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
+
+  const handleOpenResume = () => {
+    window.location.hash = '#resume';
+    setIsResumeOpen(true);
+  };
+
+  const handleCloseResume = () => {
+    if (window.location.hash === '#resume') {
+      window.history.pushState("", document.title, window.location.pathname + window.location.search);
+    }
+    setIsResumeOpen(false);
+  };
+
   return (
     <>
       <AnimatePresence>
         {loading && <LoadingScreen key="loading" />}
       </AnimatePresence>
 
+      <ResumeModal isOpen={isResumeOpen} onClose={handleCloseResume} />
+
       <div className={`min-h-screen bg-transparent relative overflow-x-hidden ${loading ? 'h-screen overflow-hidden' : ''}`}>
-        {/* Background blobs */}
-        <div className="fixed inset-0 -z-50 overflow-hidden">
+        {/* Background ambient light spots */}
+        <div className="fixed inset-0 -z-50 overflow-hidden pointer-events-none">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5 }}
-            className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-accent-purple/10 blur-[120px] rounded-full animate-float"
+            className="absolute top-[-10%] left-[-10%] w-[55%] h-[55%] bg-[#DAA464]/8 blur-[140px] rounded-full animate-float"
           />
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1.5, delay: 0.5 }}
-            className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-accent-blue/10 blur-[120px] rounded-full animate-float"
-            style={{ animationDelay: '2s' }}
+            className="absolute bottom-[-10%] right-[-10%] w-[55%] h-[55%] bg-[#767F9E]/10 blur-[140px] rounded-full animate-float"
+            style={{ animationDelay: '3s' }}
           />
-          <div className="absolute top-[30%] right-[10%] w-[30%] h-[30%] bg-accent-cyan/5 blur-[120px] rounded-full animate-pulse-slow" />
+          <div className="absolute top-[35%] right-[15%] w-[35%] h-[35%] bg-[#DEC384]/5 blur-[130px] rounded-full animate-pulse-slow" />
         </div>
 
         <CursorGlow />
 
         {/* Scroll Progress Indicator */}
         <motion.div
-          className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-accent-purple via-accent-blue to-accent-cyan origin-left z-[100]"
+          className="fixed top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#DAA464] via-[#DEC384] to-[#E8DDB4] origin-left z-[100] shadow-[0_1px_8px_rgba(218,164,100,0.5)]"
           style={{ scaleX }}
         />
 
-        <Navbar />
+        <Navbar onOpenResume={handleOpenResume} />
 
         <main>
-          <Hero />
+          <Hero onOpenResume={handleOpenResume} />
           <About />
           <Skills />
           <Services />
@@ -79,7 +107,7 @@ function App() {
           <Contact />
         </main>
 
-        <Footer />
+        <Footer onOpenResume={handleOpenResume} />
         <BackToTop />
       </div>
     </>

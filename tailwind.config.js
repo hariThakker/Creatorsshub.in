@@ -8,14 +8,25 @@ export default {
     theme: {
         extend: {
             colors: {
-                background: '#0a0a0b',
-                foreground: '#ffffff',
+                background: '#0D0F14',
+                foreground: '#F7F6F2',
+                slate: {
+                    muted: '#767F9E',
+                    dark: '#12151E',
+                    card: '#171A23',
+                    border: 'rgba(118, 127, 158, 0.18)',
+                },
+                gold: {
+                    ochre: '#DAA464',
+                    soft: '#DEC384',
+                    cream: '#E8DDB4',
+                },
                 accent: {
-                    purple: '#9333ea',
-                    blue: '#2563eb',
-                    cyan: '#06b6d4',
-                    neon: '#a855f7',
-                    emerald: '#10b981',
+                    purple: '#DAA464',
+                    blue: '#767F9E',
+                    cyan: '#DEC384',
+                    neon: '#E8DDB4',
+                    emerald: '#DAA464',
                 },
             },
             fontFamily: {

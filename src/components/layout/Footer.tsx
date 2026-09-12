@@ -1,7 +1,11 @@
 import { Terminal, Github, Mail, ArrowUpRight, Cpu } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const Footer = () => {
+interface FooterProps {
+    onOpenResume?: () => void;
+}
+
+const Footer = ({ onOpenResume }: FooterProps) => {
     const currentYear = new Date().getFullYear();
 
     const footerLinks = [
@@ -24,27 +28,27 @@ const Footer = () => {
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-20">
                     {/* Brand Info */}
-                    <div className="flex flex-col gap-10">
+                    <div className="flex flex-col gap-8">
                         <div className="flex items-center gap-3">
-                            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent-purple to-accent-blue flex items-center justify-center">
-                                <Terminal className="text-white w-7 h-7" />
+                            <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#DAA464] to-[#DEC384] flex items-center justify-center shadow-md">
+                                <Terminal className="text-[#0D0F14] w-6 h-6 stroke-[2.5]" />
                             </div>
                             <div className="flex flex-col">
-                                <span className="text-2xl font-bold tracking-tight text-white leading-none font-mono">
-                                    HARIVADAN.<span className="text-accent-purple">THAKKER</span>
+                                <span className="text-xl font-extrabold tracking-tight text-[#F7F6F2] leading-none font-mono">
+                                    HARIVADAN.<span className="text-[#DAA464]">THAKKER</span>
                                 </span>
-                                <span className="text-[10px] font-medium tracking-[0.3em] text-white/40 leading-none mt-1 uppercase font-mono">
+                                <span className="text-[10px] font-semibold tracking-[0.25em] text-[#767F9E] leading-none mt-1 uppercase font-mono">
                                     Dev & Sec Specialist
                                 </span>
                             </div>
                         </div>
 
-                        <p className="text-lg text-white/50 max-w-md leading-relaxed">
-                            Engineering secure digital experiences with a focus on Flutter development
-                            and advanced Cybersecurity principles. Based in Ahmedabad, Gujarat, India.
+                        <p className="text-base text-[#767F9E] max-w-md leading-relaxed font-normal">
+                            Engineering secure, high-performance digital experiences with a focus on Flutter mobile development
+                            and advanced Cybersecurity principles. Based in Ahmedabad, India.
                         </p>
 
-                        <div className="flex gap-4">
+                        <div className="flex gap-3">
                             {[
                                 { Icon: Github, href: "https://github.com/hariThakker/Creatorsshub.in" },
                                 { Icon: Mail, href: "mailto:harithakker@creatorsshub.in" }
@@ -52,8 +56,10 @@ const Footer = () => {
                                 <motion.a
                                     key={idx}
                                     href={href}
-                                    whileHover={{ scale: 1.1, backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
-                                    className="w-12 h-12 rounded-xl glass border border-white/5 flex items-center justify-center text-white/50 hover:text-white transition-colors"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    whileHover={{ scale: 1.08, borderColor: 'rgba(218, 164, 100, 0.4)' }}
+                                    className="w-11 h-11 rounded-xl glass border border-[#767F9E]/20 flex items-center justify-center text-[#767F9E] hover:text-[#DAA464] transition-colors shadow-sm"
                                 >
                                     <Icon className="w-5 h-5" />
                                 </motion.a>
@@ -62,16 +68,16 @@ const Footer = () => {
                     </div>
 
                     {/* Quick Links */}
-                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-10">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-8">
                         {footerLinks.map((column, idx) => (
-                            <div key={idx} className="flex flex-col gap-6">
-                                <h4 className="text-white font-bold tracking-[0.2em] text-xs uppercase font-mono opacity-60">{column.title}</h4>
-                                <ul className="flex flex-col gap-4">
+                            <div key={idx} className="flex flex-col gap-5">
+                                <h4 className="text-[#F7F6F2] font-bold tracking-[0.2em] text-xs uppercase font-mono">{column.title}</h4>
+                                <ul className="flex flex-col gap-3">
                                     {column.links.map((link, lIdx) => (
                                         <li key={lIdx}>
-                                            <a href="#" className="text-sm font-medium text-white/40 hover:text-accent-purple transition-colors flex items-center gap-1 group font-sans">
+                                            <a href="#contact" className="text-sm font-normal text-[#767F9E] hover:text-[#DAA464] transition-colors flex items-center gap-1 group font-sans">
                                                 {link}
-                                                <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                                <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity text-[#DAA464]" />
                                             </a>
                                         </li>
                                     ))}
@@ -81,41 +87,40 @@ const Footer = () => {
                     </div>
                 </div>
 
-                {/* Newsletter / Status Bar */}
-                <div className="flex flex-col lg:flex-row gap-8 items-center justify-between p-10 rounded-[3rem] glass-morphism border border-white/5 mb-20 relative overflow-hidden group">
-                    <div className="absolute inset-0 bg-gradient-to-r from-accent-purple/5 to-accent-blue/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className="flex items-center gap-6 relative z-10 w-full lg:w-auto">
-                        <div className="w-14 h-14 rounded-full bg-accent-blue/10 flex items-center justify-center text-accent-blue shrink-0">
+                {/* Status Bar */}
+                <div className="flex flex-col lg:flex-row gap-8 items-center justify-between p-8 rounded-3xl glass-morphism border border-[#767F9E]/20 mb-16 relative overflow-hidden group shadow-xl">
+                    <div className="flex items-center gap-5 relative z-10 w-full lg:w-auto">
+                        <div className="w-12 h-12 rounded-2xl bg-[#DAA464]/10 border border-[#DAA464]/25 flex items-center justify-center text-[#DAA464] shrink-0">
                             <Cpu className="w-6 h-6 animate-pulse" />
                         </div>
                         <div>
-                            <h4 className="text-xl font-bold text-white font-mono">Availability Status</h4>
-                            <div className="flex items-center gap-2">
-                                <div className="w-2 h-2 rounded-full bg-accent-emerald animate-pulse" />
-                                <p className="text-white/40 font-mono text-sm">Active & Responding to inquiries</p>
+                            <h4 className="text-lg font-bold text-[#F7F6F2] font-mono">Availability & Credentials</h4>
+                            <div className="flex items-center gap-2 mt-0.5">
+                                <div className="w-2 h-2 rounded-full bg-[#DAA464] animate-pulse" />
+                                <p className="text-[#767F9E] font-mono text-xs">Available for select client projects & security consultations</p>
                             </div>
                         </div>
                     </div>
-                    <div className="flex items-center gap-3 w-full lg:w-auto relative z-10">
-                        <button className="w-full lg:w-auto px-10 py-4 rounded-2xl bg-white text-black font-bold whitespace-nowrap hover:bg-accent-purple hover:text-white transition-all font-mono">
-                            DOWNLOAD_RESUME
+                    <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto relative z-10">
+                        <button
+                            onClick={onOpenResume}
+                            className="w-full lg:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-[#DAA464] to-[#DEC384] text-[#0D0F14] font-bold text-center hover:shadow-[0_0_20px_rgba(218,164,100,0.4)] transition-all font-mono text-sm shadow-md"
+                        >
+                            VIEW_RESUME_&_DOSSIER
                         </button>
                     </div>
                 </div>
 
                 {/* Bottom Bar */}
-                <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-8">
-                    <p className="text-white/30 text-xs font-mono font-medium text-center md:text-left">
-                        © {currentYear} Harivadan Thakker. Built with precision and safety. <br />
-                        <span className="opacity-50">Local Deployment: India / UTC+5:30</span>
+                <div className="pt-8 border-t border-[#767F9E]/15 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <p className="text-[#767F9E] text-xs font-mono text-center md:text-left leading-relaxed">
+                        © {currentYear} Harivadan Thakker. Built with precision, performance & safety. <br />
+                        <span className="opacity-70">Location: Ahmedabad, India / UTC+5:30</span>
                     </p>
-                    <div className="flex items-center gap-8">
-                        <a href="mailto:harithakker@creatorsshub.in" className="flex items-center gap-2 text-xs font-mono font-bold text-accent-cyan hover:underline">
-                            <Mail className="w-3 h-3" /> Connect
+                    <div className="flex items-center gap-6">
+                        <a href="mailto:harithakker@creatorsshub.in" className="flex items-center gap-2 text-xs font-mono font-bold text-[#DAA464] hover:underline">
+                            <Mail className="w-3.5 h-3.5" /> harithakker@creatorsshub.in
                         </a>
-                        <div className="flex gap-6">
-                            <a href="#" className="text-[10px] uppercase tracking-widest text-white/30 hover:text-white transition-colors font-mono">Security Check</a>
-                        </div>
                     </div>
                 </div>
             </div>
