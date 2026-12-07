@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://creatorsshub.in/sitemap.xml
+Disallow: /admin

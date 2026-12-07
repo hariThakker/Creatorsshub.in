@@ -1,0 +1,140 @@
+{
+  "profile": {
+    "name": "Harivadan Thakker",
+    "role": "Full-stack, Flutter and security engineer",
+    "location": "Ahmedabad, India",
+    "email": "harithakker@creatorsshub.in",
+    "phone": "+91 94848 79368",
+    "availability": {
+      "open": true,
+      "text": "Taking on new freelance projects"
+    },
+    "resumeUrl": "/Harivadan_Thakker_Resume.pdf",
+    "formspreeId": "xlgpgblk",
+    "socials": [
+      { "label": "GitHub", "url": "https://github.com/hariThakker" },
+      { "label": "Email", "url": "mailto:harithakker@creatorsshub.in" }
+    ]
+  },
+  "seo": {
+    "title": "Harivadan Thakker — apps, backends and hardware, built secure",
+    "description": "Freelance full-stack, Flutter and cybersecurity engineer in Ahmedabad. Mobile apps, secure backends, security audits and hardware security."
+  },
+  "hero": {
+    "headline": "I build apps, backends and hardware that keep your data where it belongs.",
+    "intro": "Freelance engineer for founders and small teams. I design and ship Flutter apps, Python backends and custom hardware, and I test them the way an attacker would before anyone else gets the chance."
+  },
+  "projects": [
+    {
+      "id": "solidify",
+      "title": "Solidify",
+      "category": "Security",
+      "year": "2023–2024",
+      "summary": "A USB hardware key and desktop app that encrypts files so they only open while your own key is plugged in.",
+      "details": "My own product. I designed the circuit board, wrote the firmware for the key and built the Windows app that locks and unlocks files with AES-256-GCM. It is being relaunched for Windows and Mac.",
+      "stack": ["Python", "ESP32-C3", "C++", "AES-256-GCM", "PCB design"],
+      "image": "/media/projects/solidify.webp",
+      "link": "/solidify",
+      "linkLabel": "See the product",
+      "featured": true
+    },
+    {
+      "id": "motodash",
+      "title": "MotoDash",
+      "category": "Mobile",
+      "year": "",
+      "summary": "A rider safety app with manual and automatic SOS, and fall detection from live telemetry.",
+      "details": "",
+      "stack": ["Flutter", "Dart"],
+      "image": "/media/projects/motodash.webp",
+      "link": "",
+      "linkLabel": "",
+      "featured": true
+    },
+    {
+      "id": "chatbook",
+      "title": "Chat Book",
+      "category": "Mobile",
+      "year": "",
+      "summary": "A peer-to-peer chat app with its own end-to-end encryption.",
+      "details": "",
+      "stack": ["Flutter", "Dart", "Encryption"],
+      "image": "/media/projects/chatbook.webp",
+      "link": "",
+      "linkLabel": "",
+      "featured": true
+    },
+    {
+      "id": "netscan",
+      "title": "NetScan Pro",
+      "category": "Security",
+      "year": "",
+      "summary": "A network assessment and vulnerability scanning tool for IoT networks.",
+      "details": "",
+      "stack": ["Python", "Networking"],
+      "image": "/media/projects/netscan.webp",
+      "link": "",
+      "linkLabel": "",
+      "featured": true
+    }
+  ],
+  "services": [
+    {
+      "id": "mobile",
+      "title": "Mobile apps",
+      "summary": "Cross-platform apps for Android and iOS from one Flutter codebase.",
+      "deliverables": ["Flutter and Dart apps with clean architecture", "State management with BLoC or Provider", "REST and Firebase integration", "Custom animations and native plugins"]
+    },
+    {
+      "id": "backend",
+      "title": "Web and secure backends",
+      "summary": "APIs and web apps that check who is asking before they answer.",
+      "deliverables": ["Python and Flask services", "REST APIs with JWT authentication", "SQL databases and Firebase", "Responsive web front ends"]
+    },
+    {
+      "id": "security",
+      "title": "Security audits",
+      "summary": "Find the weak spots in your app or network before someone else does.",
+      "deliverables": ["Penetration testing and reconnaissance", "Network scanning and packet analysis", "OWASP vulnerability review and fixes", "Encryption for stored and sent data"]
+    },
+    {
+      "id": "hardware",
+      "title": "Hardware and IoT",
+      "summary": "Custom devices built on ESP microcontrollers, from circuit board to firmware.",
+      "deliverables": ["ESP32 and ESP8266 firmware", "Hardware authentication tokens", "PCB design ready for manufacturing", "Enclosures designed for 3D printing"]
+    }
+  ],
+  "process": [
+    { "title": "A short call", "text": "You tell me what you need and why. I ask the questions that decide the cost." },
+    { "title": "A written plan and quote", "text": "Scope, timeline and a fixed price or rate, in writing before any work starts." },
+    { "title": "Build, with regular demos", "text": "You see working software early and often, so changes are cheap." },
+    { "title": "Launch and handover", "text": "Deployed, documented and yours, with the source code and support after launch." }
+  ],
+  "about": {
+    "bio": [
+      "I'm Harivadan, a computer engineering student at GLS University in Ahmedabad with more than two years of freelance work behind me.",
+      "Most of my projects sit where software meets security: apps that handle private data, backends that guard it, and hardware that decides who gets in. Solidify, my own hardware encryption key, grew out of exactly that."
+    ],
+    "facts": [
+      { "label": "Freelancing", "value": "2+ years" },
+      { "label": "Projects delivered", "value": "12+" },
+      { "label": "Based in", "value": "Ahmedabad, India" },
+      { "label": "Studying", "value": "B.Tech Computer Engineering, GLS University" }
+    ],
+    "recognitions": [
+      { "title": "1st place, Inter-University IoT Idea Presentation", "note": "For a hardware-based system that restricts access to files." },
+      { "title": "Advanced Diploma in Cyber Security", "note": "CyberOctet. Ethical hacking, network scanning, vulnerability assessment and digital forensics." },
+      { "title": "Flutter Bootcamp", "note": "Udemy. Cross-platform development with state management and clean architecture." }
+    ]
+  },
+  "solidify": {
+    "status": "Being relaunched for Windows and Mac",
+    "waitlistOpen": true,
+    "faq": [
+      { "q": "What happens if I lose my key?", "a": "Your files stay locked. Every key is issued with a personal recovery key, and with it and your master password support can set up a replacement that opens your files again." },
+      { "q": "Can someone open my files if they steal the key?", "a": "Not without your master password. Repeated wrong guesses wipe the key, so it can't be brute-forced." },
+      { "q": "Do I need an internet connection?", "a": "No. Locking and unlocking happen entirely on your computer and the key. Nothing is uploaded." },
+      { "q": "Which computers does it work with?", "a": "The current app runs on Windows. The relaunch adds a Mac app, and keys come with USB-A or USB-C plugs." }
+    ]
+  }
+}
